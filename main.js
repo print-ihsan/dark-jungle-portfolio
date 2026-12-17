@@ -139,9 +139,6 @@
     'profileContent'
   );
 
-  const closeChestButton = document.getElementById(
-    'closeProfileChest'
-  );
 
   let chestTimer = null;
   let chestState = 'closed';
@@ -152,8 +149,7 @@
   if (
     chestArea &&
     chestButton &&
-    profileContent &&
-    closeChestButton
+    profileContent
   ) {
 
     function openChest() {
@@ -231,12 +227,13 @@
     }
 
 
-    chestButton.addEventListener('click', openChest);
-
-    closeChestButton.addEventListener(
-      'click',
-      closeChest
-    );
+    chestButton.addEventListener('click', () => {
+  if (chestState === 'closed') {
+    openChest();
+  } else if (chestState === 'open') {
+    closeChest();
+  }
+});
 
   }
 
@@ -290,7 +287,8 @@
       tech: [
         'HTML',
         'CSS',
-        'JAVASCRIPT'
+        'JAVASCRIPT',
+        'LARAVEL'
       ]
     }
 
