@@ -2026,7 +2026,7 @@ h1 {
   z-index: 5;
   width: 100%;
   max-width: 850px;
-  margin: 0 auto;
+  margin: -60px auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2043,9 +2043,9 @@ h1 {
 }
 
 .hero-copy h1 {
-  font-size: clamp(52px, 7.5vw, 94px);
-  line-height: .98;
-  margin: 15px 0 18px;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1;
+  margin: 12px 0 14px;
   letter-spacing: -.07em;
 }
 
@@ -4017,242 +4017,89 @@ h1 {
     transform: translateY(0);
   }
 
-  40% {
-    transform: translateY(-9px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
 }
 
-.chest-area.is-closing .chest-lid {
-  transform: translateY(0) rotate(0deg);
-}
-
-.chest-area.is-closing .chest-lock {
-  box-shadow: 0 0 13px rgba(184, 220, 127, .6);
-}
-
-/* MOBILE */
-@media (max-width: 760px) {
-  .about-section {
-    padding: 85px 0;
-  }
-
-  .chest-area {
-    min-height: 500px;
-    padding: 85px 16px 40px;
-  }
-
-  .chest-area.is-open {
-    padding: 75px 14px 35px;
-  }
-
-  .chest-coordinate {
-    left: 12px;
-    right: 12px;
-    font-size: 7px;
-  }
-
-  .profile-content {
-    width: 100%;
-    margin-top: 25px;
-  }
-
-  .profile-panel {
-    padding: 20px;
-  }
-
-  .profile-main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .profile-portrait {
-    width: min(240px, 100%);
-    margin: 0 auto;
-  }
-
-  .profile-details h4 {
-    font-size: clamp(27px, 8vw, 36px);
-  }
-
-  .profile-data {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .data-item:nth-child(2) {
-    border-right: 0;
-  }
-
-  .data-item:nth-child(-n+2) {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .profile-panel-footer {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .chest-instruction {
-    font-size: 7px;
-    gap: 7px;
-  }
-
-  .instruction-line {
-    width: 17px;
-  }
-}
-
-@media (max-width: 380px) {
-  .profile-panel {
-    padding: 16px;
-  }
-
-  .profile-panel-header h3 {
-    font-size: 19px;
-  }
-
-  .profile-id {
-    font-size: 8px;
-  }
-
-  .data-item {
-    padding: 15px 9px;
-  }
-
-  .data-item span {
-    font-size: 8px;
-  }
-
-  .data-item strong {
-    font-size: 9px;
-  }
-}
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-  .chest-object,
-  .chest-atmosphere,
-  .prompt-dot {
-    animation: none !important;
-  }
-
-  .chest-lid,
-  .profile-panel,
-  .profile-content {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-  }
-}
-
+ 
 /* =====================================
-   PROFILE PANEL — LAYOUT FIX
+   HERO COPY — FINAL SPACING ADJUSTMENT
 ===================================== */
 
-.profile-content {
-    display: block;
-    width: min(1000px, calc(100% - 48px));
-    max-width: 1000px;
-    margin: 32px auto 0;
-    flex: 0 0 100%;
-    align-self: center;
-    box-sizing: border-box;
+.hero-copy {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 850px);
+  margin-inline: auto;
+  padding-top: 22px;
 }
 
-.profile-panel {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
+/* Eyebrow */
+.hero-copy .eyebrow {
+  margin-bottom: 14px;
+  font-size: 10px;
 }
 
-.profile-main {
-    display: grid;
-    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 60px);
-    align-items: start;
-    width: 100%;
+/* Kicker */
+.hero-kicker {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
 }
 
-.profile-portrait,
-.profile-details {
-    min-width: 0;
-    width: 100%;
+/* Main heading */
+.hero-copy h1 {
+  font-size: clamp(65px, 4.6vw, 65px);
+  line-height: 0.98;
+  margin: 8px 0 12px;
+  letter-spacing: -0.06em;
 }
 
-.profile-details {
-    writing-mode: horizontal-tb;
-    word-break: normal;
-    overflow-wrap: break-word;
+/* Description */
+.hero-description {
+  max-width: 510px;
+  margin: 0 auto;
+  font-size: 11px;
+  line-height: 1.65;
 }
 
-.profile-details * {
-    writing-mode: horizontal-tb;
-    word-break: normal;
+/* Meta information */
+.hero-meta {
+  margin-top: 20px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
 }
 
-/* RESPONSIVE */
-@media (max-width: 680px) {
-    .profile-content {
-        width: calc(100% - 28px);
-    }
-
-    .profile-main {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-    }
-
-    .profile-portrait {
-        max-width: 280px;
-        margin-inline: auto;
-    }
+/* Keep hero text above the background scene */
+.hero-copy,
+.hero-copy * {
+  box-sizing: border-box;
 }
 
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .hero-copy {
+    padding-top: 12px;
+  }
 
-/* =====================================
-   TREASURE CHEST — FINAL CLOSED POSITION
-===================================== */
+  .hero-copy h1 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
 
-/* Posisi tutup saat peti masih tertutup */
-.chest-lid {
-    position: absolute;
-    width: 160px;
-    height: 45px;
-    left: 0;
-    top: 0;
-
-    transform: none;
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-
-    transition: transform .8s cubic-bezier(.2, .8, .2, 1);
-    z-index: 3;
+  .hero-description {
+    max-width: 90%;
+    font-size: 12px;
+  }
 }
 
-/* Bagian atas tutup */
-.chest-lid-top {
-    left: 0;
-    top: 0;
-    width: 100%;
-    box-sizing: border-box;
+/* Fine adjustment: hero meta spacing */
+.hero-meta {
+  position: relative;
+  top: -8px;
 }
 
-/* Bagian depan tutup */
-.chest-lid-front {
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-/* Saat peti dibuka */
-.chest-area.is-open .chest-lid {
-    transform: translateY(-18px) rotate(-25deg);
-}
-
-/* Saat peti ditutup kembali */
-.chest-area:not(.is-open) .chest-lid {
-    transform: none;
+@media (max-width: 768px) {
+  .hero-meta {
+    top: -4px;
+  }
 }
 
